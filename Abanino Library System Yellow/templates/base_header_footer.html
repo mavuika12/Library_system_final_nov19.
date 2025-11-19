@@ -1,0 +1,28 @@
+{% macro header(active='') %}
+<header class="site-header">
+  <div class="container header-inner">
+    <div class="brand">
+      <!-- Flat yellow book icon SVG + Abanino -->
+      <svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true" class="book-icon" xmlns="http://www.w3.org/2000/svg">
+        <rect x="3" y="4" width="12" height="14" rx="1.2" fill="#FFD60A"></rect>
+        <path d="M15 6h5v10" stroke="#FFD60A" stroke-width="1.5" fill="none"></path>
+      </svg>
+      <a href="{{ url_for('index') }}" class="brand-text">Abanino</a>
+    </div>
+    <nav class="site-nav">
+      <a href="{{ url_for('index') }}" class="nav-link {% if active=='home' %}active{% endif %}">Home</a>
+      <a href="{{ url_for('add_book') }}" class="nav-link {% if active=='add' %}active{% endif %}">Add Book</a>
+      <a href="#about" class="nav-link">About</a>
+    </nav>
+  </div>
+</header>
+{% endmacro %}
+
+{% macro footer() %}
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>© {{ year }} Abanino Library System. All rights reserved.</div>
+    <div class="small muted">Built with care · Simple CRUD · SQLite</div>
+  </div>
+</footer>
+{% endmacro %}

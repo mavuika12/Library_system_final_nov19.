@@ -1,0 +1,90 @@
+{% from 'base_header_footer.html' import header, footer %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Abanino - Library Book Borrowing System</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  {{ header('home') }}
+
+  <main class="container main-content">
+    <section class="hero card mb-4">
+      <div class="card-body d-flex flex-column flex-md-row justify-content-between align-items-start gap-3">
+        <div>
+          <h1 class="hero-title">Welcome to Abanino Library</h1>
+          <p class="lead">Manage your collection easily — add books, update status, search and remove records.</p>
+          <div class="mt-3">
+            <a class="btn btn-primary me-2" href="{{ url_for('add_book') }}">+ Add New Book</a>
+            <a class="btn btn-outline-dark" href="#catalog">Browse Catalog</a>
+          </div>
+        </div>
+        <div class="hero-stats text-end">
+          <div class="stat"><span class="stat-number">{{ books|length }}</span><br><span class="stat-label">Total books</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalog">
+      <div class="row g-3 mb-3">
+        <div class="col-md-8">
+          <form class="d-flex" method="get" action="{{ url_for('index') }}">
+            <input name="q" class="form-control me-2" type="search" placeholder="Search by ID, title or author" value="{{ q }}">
+            <button class="btn btn-search" type="submit">Search</button>
+          </form>
+        </div>
+        <div class="col-md-4 text-md-end">
+          <a class="btn btn-secondary" href="{{ url_for('add_book') }}">Quick Add</a>
+        </div>
+      </div>
+
+      <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        {% for book in books %}
+        <div class="col">
+          <div class="card h-100 book-card">
+            <div class="card-body d-flex flex-column justify-content-between">
+              <div>
+                <h5 class="card-title">{{ book['title'] }}</h5>
+                <p class="card-subtitle small mb-2 text-muted">{{ book['author'] }}</p>
+                <p class="mb-2"><strong>ID:</strong> {{ book['book_id'] }}</p>
+              </div>
+              <div class="d-flex justify-content-between align-items-center mt-3">
+                <div>
+                  {% if book['status']=='Available' %}
+                    <span class="badge avail">Available</span>
+                  {% else %}
+                    <span class="badge borrowed">Borrowed</span>
+                  {% endif %}
+                </div>
+                <div>
+                  <a class="btn btn-sm btn-outline-dark me-1" href="{{ url_for('edit_book', id=book['id']) }}">Edit</a>
+                  <form method="post" action="{{ url_for('delete_book', id=book['id']) }}" style="display:inline" onsubmit="return confirm('Delete this book?');">
+                    <button class="btn btn-sm btn-danger" type="submit">Delete</button>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        {% else %}
+        <div class="col-12">
+          <div class="card p-4 text-center">
+            <div class="card-body">
+              <h5>No books found</h5>
+              <p class="small text-muted">Add your first book to get started.</p>
+              <a class="btn btn-primary" href="{{ url_for('add_book') }}">Add Book</a>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+  </main>
+
+  {{ footer() }}
+
+</body>
+</html>
